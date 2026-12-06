@@ -35,10 +35,9 @@ def weather():
         "current": "temperature_2m,relative_humidity_2m"
     }
     res = requests.get(URL, params=params, timeout=5)
-    data = res.json()                              # create data first
+    data = res.json()                              
 
-    # 3. Save to Redis, then respond
-    r.set(key, json.dumps(data), ex=CACHE_TTL)     # now data exists
+    r.set(key, json.dumps(data), ex=CACHE_TTL)     
 
     data["source"] = "upstream"
     return jsonify(data)
